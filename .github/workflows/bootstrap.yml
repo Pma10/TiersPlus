@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/bootstrap.yml'
+      - 'bootstrap/**'
   workflow_dispatch:
 permissions:
   contents: write
