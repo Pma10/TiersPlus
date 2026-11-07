@@ -14,6 +14,12 @@ import java.util.Locale;
  * Fields not published by a provider are optional. Never invent a tier or ranking.
  */
 public final class TierProfileNormalizer {
+    // KRTiers publishes one flat set of fields for each of these eight game modes.
+    // Their *_rank values are leaderboard positions, NOT high/low tier positions.
+    private static final String[] KRTIERS_MODES = {
+            "sword", "axe", "pot", "npot", "uhc", "smp", "cpvp", "mace"
+    };
+
     private TierProfileNormalizer() {}
 
     public static JsonObject normalize(String body) {
@@ -34,19 +40,22 @@ public final class TierProfileNormalizer {
         }
 
         JsonElement rawRankings = first(player, "rankings", "tiers", "gamemodes", "gameModes", "modes", "gamemodeProfiles", "profiles", "allTimeRankings", "all_time_rankings");
-        if (rawRankings == null || rawRankings.isJsonNull())
+        boolean flatKRTiers = rawRankings == null || rawRankings.isJsonNull();
+        if (flatKRTiers && !hasFlatKRTiersFields(player))
             throw new IllegalArgumentException("No supported ranking collection in player response");
 
         JsonObject normalized = new JsonObject();
         normalized.addProperty("name", string(player, "name", "username", "ign", "minecraftName", "playerName", "nickname", "minecraft_username", "uuid"));
         normalized.addProperty("region", stringOrDefault(player, "Unknown", "region", "country", "serverRegion"));
         normalized.addProperty("points", integer(player, 0, "points", "totalPoints", "total_points", "score"));
-        normalized.addProperty("overall", integer(player, -1, "overall", "overallRank", "globalRank", "rank", "globalLeaderboardRank"));
+        normalized.addProperty("overall", integer(player, -1, "overall", "overallRank", "globalRank", "global_rank", "rank", "globalLeaderboardRank"));
         JsonElement discord = first(player, "discord_id", "discordId");
         if (discord != null && !discord.isJsonNull()) normalized.add("discord_id", discord);
 
         JsonObject rankings = new JsonObject();
-        if (rawRankings.isJsonObject()) {
+        if (flatKRTiers) {
+            rankings = flatKRTiersRankings(player);
+        } else if (rawRankings.isJsonObject()) {
             for (var entry : rawRankings.getAsJsonObject().entrySet()) {
                 JsonObject tier = ranking(entry.getValue());
                 if (tier != null) rankings.add(normalizeMode(entry.getKey()), tier);
@@ -66,6 +75,53 @@ public final class TierProfileNormalizer {
         }
         normalized.add("rankings", rankings);
         return normalized;
+    }
+
+    /**
+     * Recognizes KRTiers' flat response, e.g. sword_tier=HT1,
+     * peak_sword_tier=LT1, retired_sword_tier=null.
+     * A known field with a null value is valid (unranked player).
+     */
+    private static boolean hasFlatKRTiersFields(JsonObject player) {
+        for (String mode : KRTIERS_MODES) {
+            if (player.has(mode + "_tier")
+                    || player.has("peak_" + mode + "_tier")
+                    || player.has("retired_" + mode + "_tier"))
+                return true;
+        }
+        return false;
+    }
+
+    private static JsonObject flatKRTiersRankings(JsonObject player) {
+        JsonObject rankings = new JsonObject();
+        for (String mode : KRTIERS_MODES) {
+            JsonElement current = first(player, mode + "_tier");
+            JsonElement retiredTier = first(player, "retired_" + mode + "_tier");
+            boolean retired = false;
+
+            // Only use a retired rank if no active rank exists.
+            // A peak alone is historical and must not be fabricated as current.
+            if (emptyTier(current)) {
+                if (emptyTier(retiredTier)) continue;
+                current = retiredTier;
+                retired = true;
+            }
+
+            JsonObject input = new JsonObject();
+            input.add("tier", current);
+            JsonElement peak = first(player, "peak_" + mode + "_tier");
+            if (!emptyTier(peak)) input.add("peak_tier", peak);
+            if (retired) input.addProperty("retired", true);
+
+            JsonObject converted = ranking(input);
+            if (converted != null) rankings.add(normalizeMode(mode), converted);
+        }
+        return rankings;
+    }
+
+    private static boolean emptyTier(JsonElement value) {
+        return value == null || value.isJsonNull()
+                || value.isJsonPrimitive() && value.getAsString().isBlank();
     }
 
     private static JsonObject ranking(JsonElement value) {
@@ -131,7 +187,7 @@ public final class TierProfileNormalizer {
     private static String normalizeMode(String mode) {
         String m = mode.toLowerCase(Locale.ROOT).trim().replace('-', '_').replace(' ', '_');
         return switch (m) {
-            case "netherite_pot", "neth_pot", "netheritepot", "nethop" -> "nethop";
+            case "netherite_pot", "neth_pot", "netheritepot", "nethop", "npot" -> "nethop";
             case "crystal_pvp", "cpvp" -> "crystal";
             case "diamond_vanilla", "diamond_crystal" -> "dia_crystal";
             case "diamond_smp" -> "dia_smp";

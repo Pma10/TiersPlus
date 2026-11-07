@@ -212,7 +212,7 @@ public class SuperProfile {
             } catch (RuntimeException invalidResponse) {
                 status = Status.API_ISSUE;
                 failedRequest();
-                TiersClient.LOGGER.warn("Invalid {} player API response: {}", apiUrl, invalidResponse.toString());
+                TiersClient.LOGGER.warn("Invalid {} player API response: {}", apiUrl + uuid + extra, invalidResponse.toString());
             }
         }).exceptionally(ignored -> {
             CompletableFuture.delayedExecutor(100, TimeUnit.MILLISECONDS).execute(() -> buildRequest(apiUrl, uuid, extra));

@@ -15,6 +15,8 @@ Based on the original [Tiers](https://github.com/PvPTiers/Tiers) mod by Flavio65
 | SubTiers | `https://subtiers.net/api/players/{USERNAME}?view=all-time` | Minecraft name, all-time data |
 | KRTiers | `https://krtier.xyz/api/players/{UUID}` | UUID |
 
+KRTiers uses a **flat** JSON response (`sword_tier`, `peak_sword_tier`, `retired_sword_tier` etc.). Its eight supported kits are Sword, Axe, Pot, Netherite Pot (`npot`), UHC, SMP, Crystal (`cpvp`), and Mace. `global_rank` is an overall leaderboard rank, while each `{mode}_rank` is a separate leaderboard position, not a tier high/low flag. Missing/null tiers remain unranked.
+
 - Existing nametags, tab list, chat, search and mode switching are retained.
 - The search screen now has four provider panels and independent refresh buttons.
 - Config screen offers left/right/off options for KRTiers with exclusive display slots.

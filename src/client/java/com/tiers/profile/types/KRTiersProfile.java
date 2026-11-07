@@ -18,7 +18,6 @@ public class KRTiersProfile extends SuperProfile {
     }
 
     private void addGamemodes() {
-        gameModes.add(new GameMode(Mode.KRTIERS_VANILLA, "vanilla"));
         gameModes.add(new GameMode(Mode.KRTIERS_UHC, "uhc"));
         gameModes.add(new GameMode(Mode.KRTIERS_POT, "pot"));
         gameModes.add(new GameMode(Mode.KRTIERS_NETH_OP, "nethop"));

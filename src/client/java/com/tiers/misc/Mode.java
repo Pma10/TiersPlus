@@ -102,7 +102,7 @@ public enum Mode {
     }
 
     public static Mode[] getKRTiersModes() {
-        return Arrays.stream(values()).filter(mode -> mode.category == Category.KRTIERS).toArray(Mode[]::new);
+        return Arrays.stream(values()).filter(mode -> mode.category == Category.KRTIERS && mode != KRTIERS_VANILLA).toArray(Mode[]::new);
     }
 
     public static Mode[] getSubtiersValues() {

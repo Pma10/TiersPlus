@@ -33,7 +33,7 @@ public class InventoryChecker {
         if (checkVanilla(inventory)) {
             TiersClient.activeMCTiersMode = Mode.MCTIERS_VANILLA;
             TiersClient.activePvPTiersMode = Mode.PVPTIERS_CRYSTAL;
-            TiersClient.activeKRTiersMode = Mode.KRTIERS_VANILLA;
+            TiersClient.activeKRTiersMode = Mode.KRTIERS_SWORD;
             detected = Mode.MCTIERS_VANILLA;
         }
 

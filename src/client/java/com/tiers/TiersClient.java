@@ -85,7 +85,7 @@ public class TiersClient implements ClientModInitializer {
     public static Mode activeSubtiersMode = Mode.SUBTIERS_MINECART;
 
     public static DisplayStatus positionKRTiers = DisplayStatus.OFF;
-    public static Mode activeKRTiersMode = Mode.KRTIERS_VANILLA;
+    public static Mode activeKRTiersMode = Mode.KRTIERS_SWORD;
 
     public static KeyMapping autoDetectKey;
     public static KeyMapping openClosestPlayerProfile;

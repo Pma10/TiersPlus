@@ -104,7 +104,7 @@ public class ConfigManager {
 
         if (Arrays.stream(TiersClient.DisplayStatus.values()).toList().contains(config.positionKRTiers))
             TiersClient.positionKRTiers = config.positionKRTiers;
-        if (Arrays.stream(Mode.values()).toList().contains(config.activeKRTiersMode) && config.activeKRTiersMode.toString().contains("KRTIERS"))
+        if (config.activeKRTiersMode != null && Arrays.asList(Mode.getKRTiersModes()).contains(config.activeKRTiersMode))
             TiersClient.activeKRTiersMode = config.activeKRTiersMode;
 
         if (config.version == null) {
