@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tiersplus",
   "version": "${version}",
-  "name": "TiersPlus | Pma10 Edition",
+  "name": "TierPlus (Extended by Pma)",
   "description": "Enhanced by Pma10. Adds SubTiers and KRTiers integration, updates MCTiers to API v2, and retains PvPTiers support. Based on the original Tiers mod by Flavio6561.",
   "authors": [
     "Pma10",
