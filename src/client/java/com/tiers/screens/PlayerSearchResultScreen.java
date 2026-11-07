@@ -140,35 +140,41 @@ public class PlayerSearchResultScreen extends Screen {
         }
 
         if (!superProfile.drawn) {
-            StringWidget regionLabel = new StringWidget(Icons.colorText("Region", "region"), font);
-            regionLabel.setPosition(x - 44, (int) (y + 2.4 * separator));
-            addRenderableWidget(regionLabel);
+            // KRTiers supplies no region. Other providers may have an unknown region.
+            boolean showRegion = superProfile.hasDisplayableRegion();
+            int overallOffset = showRegion ? 16 : 0;
+
+            if (showRegion) {
+                StringWidget regionLabel = new StringWidget(Icons.colorText("Region", "region"), font);
+                regionLabel.setPosition(x - 44, (int) (y + 2.4 * separator));
+                addRenderableWidget(regionLabel);
+
+                StringWidget regionIcon = new StringWidget(Icons.GLOBE, font);
+                regionIcon.setPosition(x - 64, (int) (y + 2.4 * separator + 2));
+                regionIcon.setTooltip(Tooltip.create(regionLabel.getMessage()));
+                addRenderableWidget(regionIcon);
+
+                StringWidget region = new StringWidget(superProfile.displayedRegion, font);
+                region.setPosition(x + 52 - (superProfile.displayedRegion.getString().length() - 2) * 3, (int) (y + 2.4 * separator));
+                region.setTooltip(Tooltip.create(superProfile.regionTooltip));
+                addRenderableWidget(region);
+            }
 
             StringWidget overallLabel = new StringWidget(Icons.colorText("Overall", "overall"), font);
-            overallLabel.setPosition(x - 44, (int) (y + 2.4 * separator) + 16);
+            overallLabel.setPosition(x - 44, (int) (y + 2.4 * separator) + overallOffset);
             addRenderableWidget(overallLabel);
 
-            StringWidget regionIcon = new StringWidget(Icons.GLOBE, font);
-            regionIcon.setPosition(x - 64, (int) (y + 2.4 * separator + 2));
-            regionIcon.setTooltip(Tooltip.create(regionLabel.getMessage()));
-            addRenderableWidget(regionIcon);
-
             StringWidget overallIcon = new StringWidget(Icons.OVERALL, font);
-            overallIcon.setPosition(x - 64, (int) (y + 2.4 * separator + 2) + 16);
+            overallIcon.setPosition(x - 64, (int) (y + 2.4 * separator + 2) + overallOffset);
             overallIcon.setTooltip(Tooltip.create(overallLabel.getMessage()));
             addRenderableWidget(overallIcon);
 
-            StringWidget region = new StringWidget(superProfile.displayedRegion, font);
-            region.setPosition(x + 52 - (superProfile.displayedRegion.getString().length() - 2) * 3, (int) (y + 2.4 * separator));
-            region.setTooltip(Tooltip.create(superProfile.regionTooltip));
-            addRenderableWidget(region);
-
             StringWidget overall = new StringWidget(superProfile.displayedOverall, font);
-            overall.setPosition(x + 52 - (superProfile.displayedOverall.getString().length() - 2) * 3, (int) (y + 2.4 * separator) + 16);
+            overall.setPosition(x + 52 - (superProfile.displayedOverall.getString().length() - 2) * 3, (int) (y + 2.4 * separator) + overallOffset);
             overall.setTooltip(Tooltip.create(superProfile.overallTooltip));
             addRenderableWidget(overall);
 
-            drawTierList(superProfile, x - 64, (int) (y + 2.4 * separator) + 40);
+            drawTierList(superProfile, x - 64, (int) (y + 2.4 * separator) + (showRegion ? 40 : 24));
 
             if (superProfile instanceof MCTiersProfile && playerProfile.profileMCTiers.discordId != null)
                 addRenderableWidget(Button.builder(Icons.DISCORD, (_) -> ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().gui.screen(), URI.create("https://discord.com/users/" + playerProfile.profileMCTiers.discordId), true)).bounds(width - 20 - 5 - 24, height - 20 - 5, 20, 20).tooltip(Tooltip.create(Component.literal("Open " + playerProfile.targetName + "'s Discord profile"))).build());

@@ -65,7 +65,7 @@ public class TiersClient implements ClientModInitializer {
     public static volatile boolean cachesDirty = false;
 
     public static boolean toggleMod = true;
-    public static boolean toggleRegion = true;
+    public static boolean toggleRegion = false;
     public static boolean togglePeak = false;
     public static boolean toggleIcons = true;
     public static boolean toggleTab = true;

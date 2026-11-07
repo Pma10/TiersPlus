@@ -118,7 +118,7 @@ public class ConfigManager {
                     if (launchTickCounter >= 20) {
                         SystemToast.add(minecraft.gui.toastManager(), SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.literal("Thanks for updating Tiers"), Component.literal("Some settings may have changed"));
                         TiersClient.toggleMod = true;
-                        TiersClient.toggleRegion = true;
+                        TiersClient.toggleRegion = false;
                         TiersClient.togglePeak = true;
                         TiersClient.toggleIcons = true;
                         TiersClient.toggleTab = true;

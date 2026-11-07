@@ -6,6 +6,13 @@ Based on the original [Tiers](https://github.com/PvPTiers/Tiers) mod by Flavio65
 
 **Fork maintained at:** https://github.com/Pma10/TiersPlus
 
+## Display behavior
+
+- Region tags (`AS`, `EU`, etc.) are **off by default** on new installations.
+- **KRTiers regions are always hidden** in tab, nametags, chat, and player search because its API has no region field.
+- Other providers' missing/unknown regions are hidden instead of displaying `Unknown`.
+- Existing `config/TiersPlus.json` preferences are preserved. To turn off regions for all providers on an existing installation, disable Regions in Mod Menu or set `"toggleRegion": false`.
+
 ## Tier provider integrations
 
 | Provider | Player endpoint | Lookup |

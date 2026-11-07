@@ -289,6 +289,15 @@ public class SuperProfile {
         return highest;
     }
 
+    /**
+     * KRTiers does not publish player regions. Never show a fabricated
+     * "Unknown" value even when the user's region display toggle is on.
+     */
+    public boolean hasDisplayableRegion() {
+        return !(this instanceof KRTiersProfile) && region != null
+                && !region.isBlank() && !region.equalsIgnoreCase("Unknown");
+    }
+
     private Component getRegionText() {
         if (region.equalsIgnoreCase("EU"))
             return Icons.colorText(region, "eu");

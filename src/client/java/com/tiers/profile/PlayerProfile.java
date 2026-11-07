@@ -413,10 +413,11 @@ public class PlayerProfile {
         if (shown == null || shown.status != Status.READY)
             return returnValue;
 
-        MutableComponent separator = Component.literal(" | ").setStyle(toggleAdaptiveSeparator ? (TiersClient.toggleRegion ? superProfile.displayedRegion.getStyle() : ((togglePeak && shown.hasPeak) ? shown.displayedPeakTier.getStyle() : shown.displayedTier.getStyle())) : Style.EMPTY.withColor(ColorControl.getColor("static_separator")));
+        boolean showRegion = toggleRegion && superProfile.hasDisplayableRegion();
+        MutableComponent separator = Component.literal(" | ").setStyle(toggleAdaptiveSeparator ? (showRegion ? superProfile.displayedRegion.getStyle() : ((togglePeak && shown.hasPeak) ? shown.displayedPeakTier.getStyle() : shown.displayedTier.getStyle())) : Style.EMPTY.withColor(ColorControl.getColor("static_separator")));
         returnValue.append(Component.empty().append(separator));
 
-        if (toggleRegion)
+        if (showRegion)
             returnValue.append(superProfile.displayedRegion).append(Component.literal(" "));
 
         if (togglePeak && shown.hasPeak)
@@ -450,7 +451,8 @@ public class PlayerProfile {
         if (shown == null || shown.status != Status.READY)
             return returnValue;
 
-        MutableComponent separator = Component.literal(" | ").setStyle(toggleAdaptiveSeparator ? (TiersClient.toggleRegion ? superProfile.displayedRegion.getStyle() : ((togglePeak && shown.hasPeak) ? shown.displayedPeakTier.getStyle() : shown.displayedTier.getStyle())) : Style.EMPTY.withColor(ColorControl.getColor("static_separator")));
+        boolean showRegion = toggleRegion && superProfile.hasDisplayableRegion();
+        MutableComponent separator = Component.literal(" | ").setStyle(toggleAdaptiveSeparator ? (showRegion ? superProfile.displayedRegion.getStyle() : ((togglePeak && shown.hasPeak) ? shown.displayedPeakTier.getStyle() : shown.displayedTier.getStyle())) : Style.EMPTY.withColor(ColorControl.getColor("static_separator")));
 
         if (toggleIcons)
             returnValue = Component.empty().append(shown.gamemode.getIconTag()).append(" ");
@@ -460,7 +462,7 @@ public class PlayerProfile {
         else
             returnValue.append(Component.empty().append(shown.displayedTier));
 
-        if (toggleRegion)
+        if (showRegion)
             returnValue.append(Component.literal(" ").append(superProfile.displayedRegion));
 
         returnValue.append(Component.empty().append(separator));
