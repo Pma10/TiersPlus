@@ -1,4 +1,4 @@
-# TiersPlus — Pma10 Edition
+# TierPlus (Extended by Pma)
 
 **Enhanced and maintained by Pma10.** Adds SubTiers and KRTiers integration, updates MCTiers to v2, and retains PvPTiers support.
 
