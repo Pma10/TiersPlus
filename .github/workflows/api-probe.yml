@@ -1,0 +1,22 @@
+name: Probe tier provider responses
+on:
+  push:
+    paths: ['.github/workflows/api-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read example public player responses
+        shell: bash
+        run: |
+          for entry in             'subtiers|https://subtiers.net/api/players/TheRandomizer?view=all-time'             'krtier|https://krtier.xyz/api/players/069a79f4-44e9-4726-a5be-fca90e38aaf5'             'mctiers|https://mctiers.net/api/v2/profile/6553509f-66d3-4041-875f-164236e42e84'; do
+            provider="${entry%%|*}"
+            url="${entry#*|}"
+            echo "==== ${provider} ===="
+            curl -sSL --max-time 15 -A 'TiersPlus/0.9.1 (+https://github.com/Pma10/TiersPlus)' -w 'STATUS: %{http_code}\n' -o /tmp/response.json "${url}" || true
+            head -c 3000 /tmp/response.json || true
+            printf '\n'
+          done
