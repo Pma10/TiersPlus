@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "tiersplus",
+  "version": "${version}",
+  "name": "TiersPlus",
+  "description": "Fabric PvP tier mod with MCTiers, PvPTiers, SubTiers and KRTiers",
+  "authors": [
+    "Flavio6561 (original Tiers mod)",
+    "Pma10 (TiersPlus fork)"
+  ],
+  "license": "GPL-3.0",
+  "contact": {
+    "issues": "https://github.com/Pma10/TiersPlus/issues",
+    "homepage": "https://github.com/Pma10/TiersPlus"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "GitHub": "https://github.com/Pma10/TiersPlus",
+        "GitHub Issues": "https://github.com/Pma10/TiersPlus/issues"
+      }
+    }
+  },
+  "icon": "assets/tiers/icon.png",
+  "entrypoints": {
+    "client": [
+      "com.tiers.TiersClient"
+    ],
+    "modmenu": [
+      "com.tiers.misc.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "tiers.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": [
+      "${minecraft_version}"
+    ],
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
