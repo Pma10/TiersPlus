@@ -1,6 +1,8 @@
-# TiersPlus
+# TiersPlus — Pma10 Edition
 
-Fabric client-side Minecraft PvP tier display mod, derived from [PvPTiers/Tiers](https://github.com/PvPTiers/Tiers) (GPL-3.0).
+**Enhanced and maintained by Pma10.** Adds SubTiers and KRTiers integration, updates MCTiers to v2, and retains PvPTiers support.
+
+Based on the original [Tiers](https://github.com/PvPTiers/Tiers) mod by Flavio6561 (GPL-3.0).
 
 **Fork maintained at:** https://github.com/Pma10/TiersPlus
 
