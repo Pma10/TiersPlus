@@ -1,0 +1,32 @@
+name: Import TiersPlus source
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Import upstream and apply TiersPlus integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/tiers-upstream.zip 'https://github.com/PvPTiers/Tiers/archive/ce13d294d136aff8877eb56c80d265723619b34d.zip'
+          mkdir -p /tmp/tiers-upstream
+          unzip -q /tmp/tiers-upstream.zip -d /tmp/tiers-upstream
+          cp -a /tmp/tiers-upstream/Tiers-*/. ./
+          cat bootstrap/part{1,2,3,4} | base64 --decode | gzip -d > /tmp/tiersplus.patch
+          git apply --check --unidiff-zero /tmp/tiersplus.patch
+          git apply --unidiff-zero /tmp/tiersplus.patch
+          rm -rf bootstrap .github/workflows/bootstrap.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'feat: integrate SubTiers, KRTiers and MCTiers v2 in TiersPlus'
+          git push origin HEAD:main
