@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "tiersplus",
   "version": "${version}",
-  "name": "TiersPlus",
-  "description": "Fabric PvP tier mod with MCTiers, PvPTiers, SubTiers and KRTiers",
+  "name": "TiersPlus | Pma10 Edition",
+  "description": "Enhanced by Pma10. Adds SubTiers and KRTiers integration, updates MCTiers to API v2, and retains PvPTiers support. Based on the original Tiers mod by Flavio6561.",
   "authors": [
     "Pma10",
     "Flavio6561 (original Tiers mod)"
