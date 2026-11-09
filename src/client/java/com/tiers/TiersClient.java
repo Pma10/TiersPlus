@@ -3,7 +3,6 @@ package com.tiers;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.renderpearl.api.device.GpuDevice;
 import com.tiers.misc.CommandRegister;
 import com.tiers.misc.ConfigManager;
 import com.tiers.misc.Mode;
@@ -474,7 +473,7 @@ public class TiersClient implements ClientModInitializer {
         debugInfo[1] += "CPU info: " + cpuInfo + "\n";
         Runtime runtime = Runtime.getRuntime();
         debugInfo[1] += "RAM info (MB):\n\tMax: " + runtime.maxMemory() / (1024 * 1024) + "\n\tTotal: " + runtime.totalMemory() / (1024 * 1024) + "\n\tFree: " + runtime.freeMemory() / (1024 * 1024) + "\n\tIn use: " + (runtime.totalMemory() - runtime.freeMemory()) / (1024 * 1024) + "\n";
-        GpuDevice gpuDevice = RenderSystem.getDevice();
+        var gpuDevice = RenderSystem.getDevice();
         debugInfo[1] += "GPU info:\n\t" + gpuDevice.getDeviceInfo().backendName() + "\n\t" + gpuDevice.getDeviceInfo().driverInfo() + "\n\t" + gpuDevice.getDeviceInfo().name() + "\n\t" + gpuDevice.getDeviceInfo().vendorName() + "\n";
         debugInfo[1] += "Java version: " + System.getProperty("java.version") + "\n";
         debugInfo[1] += "Launch args: " + Arrays.toString(FabricLoader.getInstance().getLaunchArguments(true)) + "\n";
