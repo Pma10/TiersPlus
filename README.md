@@ -38,10 +38,23 @@ KRTiers uses a **flat** JSON response (`sword_tier`, `peak_sword_tier`, `retired
 Requires Java 25 and Gradle (the source archive does not include `gradle-wrapper.jar`).
 
 ```shell
-gradle build
+# Minecraft 26.3 (default)
+gradle clean build
+
+# Minecraft 26.2
+gradle -PtargetMinecraft=26.2 clean build
 ```
 
-The base source targets Minecraft `26.3` with Fabric Loader `0.20.1` per the supplied source archive. This is a **client mod**, not a Paper plugin. GitHub Actions builds use `gradle` from the runner because the uploaded source archive does not include the Gradle wrapper JAR.
+The same source builds separate Fabric client mod JARs for Minecraft **26.2** and **26.3**. Install only the JAR matching your game version. The build selects version-specific dependencies:
+
+| Minecraft | Fabric API | Mod Menu |
+|---|---|---|
+| 26.2 | `0.161.0+26.2` | `20.0.3` |
+| 26.3 | `0.165.2+26.3` | `21.0.0` |
+
+The output is in `build/libs/tiersplus-0.9.1-pma.3+<minecraft version>.jar`. GitHub Actions builds both versions in separate jobs and uploads installable JARs as `TiersPlus-Fabric-26.2` and `TiersPlus-Fabric-26.3` artifacts.
+
+This is a **client mod**, not a Paper plugin. GitHub Actions builds use `gradle` from the runner because the source archive does not include the Gradle wrapper JAR.
 
 ## Upstream
 
