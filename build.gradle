@@ -3,9 +3,19 @@ plugins {
     id 'maven-publish'
 }
 
-minecraft_version = project.minecraft_version
-simple_version = project.simple_version
-version = project.mod_version
+// Keep the default 26.3 build, and opt in to 26.2 with -PtargetMinecraft=26.2.
+// Each Minecraft release needs its own Fabric API / Mod Menu artifacts.
+def targetMinecraft = (findProperty('targetMinecraft') ?: project.minecraft_version).toString()
+def targets = [
+    '26.2': [fabricApi: '0.161.0+26.2', modMenu: '20.0.3'],
+    '26.3': [fabricApi: project.fabric_version.toString(), modMenu: project.modmenu_version.toString()]
+]
+if (!targets.containsKey(targetMinecraft)) {
+    throw new GradleException("Unsupported Minecraft version: ${targetMinecraft} (supported: ${targets.keySet()})")
+}
+def target = targets[targetMinecraft]
+def baseModVersion = project.mod_version.toString().substring(0, project.mod_version.toString().lastIndexOf('+'))
+version = "${baseModVersion}+${targetMinecraft}"
 group = project.maven_group
 
 base {
@@ -28,12 +38,12 @@ loom {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:${targetMinecraft}"
 
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${target.fabricApi}"
 
-    api "com.terraformersmc:modmenu:${modmenu_version}"
+    api "com.terraformersmc:modmenu:${target.modMenu}"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.12.2"
@@ -41,9 +51,9 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
-    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "minecraft_version", targetMinecraft
     filesMatching("fabric.mod.json") {
-        expand "version": project.version, minecraft_version: project.minecraft_version
+        expand "version": project.version, minecraft_version: targetMinecraft
     }
 }
 
