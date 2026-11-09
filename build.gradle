@@ -14,7 +14,8 @@ if (!targets.containsKey(targetMinecraft)) {
     throw new GradleException("Unsupported Minecraft version: ${targetMinecraft} (supported: ${targets.keySet()})")
 }
 def target = targets[targetMinecraft]
-version = "${project.mod_version.toString().replaceFirst(/\\+[^+]+$/, '')}+${targetMinecraft}"
+def baseModVersion = project.mod_version.toString().substring(0, project.mod_version.toString().lastIndexOf('+'))
+version = "${baseModVersion}+${targetMinecraft}"
 group = project.maven_group
 
 base {
