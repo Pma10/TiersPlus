@@ -24,7 +24,7 @@ Based on the original [Tiers](https://github.com/PvPTiers/Tiers) mod by Flavio65
 
 KRTiers uses a **flat** JSON response (`sword_tier`, `peak_sword_tier`, `retired_sword_tier` etc.). Its eight supported kits are Sword, Axe, Pot, Netherite Pot (`npot`), UHC, SMP, Crystal (`cpvp`), and Mace. `global_rank` is an overall leaderboard rank, while each `{mode}_rank` is a separate leaderboard position, not a tier high/low flag. Missing/null tiers remain unranked.
 
-- MCTiers' nine kits are supported, including the Spear (spear-mace) kit added in December 2026; PvPTiers, SubTiers and KRTiers have no Spear kit, so that inventory shows as Mace for them. Spear icons are generated at build time from the vanilla netherite spear sprite (`gradle/icon-generator/SpearIconGenerator.java`).
+- MCTiers' nine kits are supported, including the Spear (spear-mace) kit added in December 2026; PvPTiers, SubTiers and KRTiers have no Spear kit, so that inventory shows as Mace for them.
 - Existing nametags, tab list, chat, search and mode switching are retained.
 - The search screen now has four provider panels and independent refresh buttons.
 - Config screen offers left/right/off options for KRTiers with exclusive display slots.
