@@ -19,6 +19,7 @@ public enum Mode {
     MCTIERS_SWORD(Category.MCTIERS, "\uF005", "Sword"),
     MCTIERS_AXE(Category.MCTIERS, "\uF006", "Axe"),
     MCTIERS_MACE(Category.MCTIERS, "\uF007", "Mace"),
+    MCTIERS_SPEAR(Category.MCTIERS, "\uF008", "Spear"),
 
     PVPTIERS_CRYSTAL(Category.PVPTIERS, "\uF000", "Crystal"),
     PVPTIERS_SWORD(Category.PVPTIERS, "\uF005", "Sword"),

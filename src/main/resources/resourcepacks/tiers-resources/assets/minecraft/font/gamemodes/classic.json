@@ -55,6 +55,13 @@
       "height": 12,
       "ascent": 12,
       "chars": ["\uF007"]
+    },
+    {
+      "type": "bitmap",
+      "file": "font/gamemodes/classic/spear.png",
+      "height": 12,
+      "ascent": 12,
+      "chars": ["\uF008"]
     }
   ]
 }
