@@ -57,6 +57,22 @@ processResources {
     }
 }
 
+// Spear icons are generated from the vanilla sprite at build time
+// (see gradle/icon-generator/SpearIconGenerator.java) instead of being
+// committed as PNG files.
+def spearIconDir = layout.buildDirectory.dir('generated/spear-icons')
+def generateSpearIcons = tasks.register('generateSpearIcons', Exec) {
+    inputs.file('gradle/icon-generator/SpearIconGenerator.java')
+    outputs.dir(spearIconDir)
+    commandLine "${System.getProperty('java.home')}/bin/java",
+            file('gradle/icon-generator/SpearIconGenerator.java').absolutePath,
+            spearIconDir.get().asFile.absolutePath
+}
+sourceSets.main.resources.srcDir(spearIconDir)
+tasks.named('processResources') {
+    dependsOn(generateSpearIcons)
+}
+
 // The tier normalizer lives in the split client source set.
 sourceSets.test.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
 sourceSets.test.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath

@@ -86,6 +86,12 @@ public class InventoryChecker {
             detected = Mode.MCTIERS_MACE;
         }
 
+        // Spear is MCTiers-only; PvPTiers/KRTiers keep showing Mace for this kit.
+        if (checkSpear(inventory)) {
+            TiersClient.activeMCTiersMode = Mode.MCTIERS_SPEAR;
+            detected = Mode.MCTIERS_SPEAR;
+        }
+
         if (checkMinecart(inventory)) {
             TiersClient.activeSubtiersMode = Mode.SUBTIERS_MINECART;
             detected = Mode.SUBTIERS_MINECART;
@@ -409,6 +415,37 @@ public class InventoryChecker {
 
         return hasGaps && hasPotions && hasTotem && hasPearls && hasWindCharge && hasElytra && hasShield && hasEnchantedMace &&
                 hasEnchantedSword && hasEnchantedAxe && hasEnchantedHelmet && hasEnchantedChestplate && hasEnchantedLeggings && hasEnchantedBoots;
+    }
+
+    private static boolean checkSpear(Inventory inventory) {
+        boolean hasTotem = false;
+        boolean hasWindCharge = false;
+        boolean hasShield = false;
+        boolean hasEnchantedSpear = false;
+        boolean hasEnchantedMace = false;
+        boolean hasEnchantedHelmet = false;
+        boolean hasEnchantedChestplate = false;
+        boolean hasEnchantedLeggings = false;
+        boolean hasEnchantedBoots = false;
+
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+
+            hasTotem |= hasItem(stack, Items.TOTEM_OF_UNDYING);
+            hasWindCharge |= hasItem(stack, Items.WIND_CHARGE);
+            hasShield |= hasItem(stack, Items.SHIELD);
+            hasEnchantedSpear |= hasItem(stack, Items.NETHERITE_SPEAR, true);
+            hasEnchantedMace |= hasItem(stack, Items.MACE, true);
+            hasEnchantedHelmet |= hasItem(stack, Items.NETHERITE_HELMET, true);
+            hasEnchantedChestplate |= hasItem(stack, Items.NETHERITE_CHESTPLATE, true);
+            hasEnchantedLeggings |= hasItem(stack, Items.NETHERITE_LEGGINGS, true);
+            hasEnchantedBoots |= hasItem(stack, Items.NETHERITE_BOOTS, true);
+
+            if (SPEAR_NON_ALLOWED.contains(stack.getItem())) return false;
+        }
+
+        return hasTotem && hasWindCharge && hasShield && hasEnchantedSpear && hasEnchantedMace &&
+                hasEnchantedHelmet && hasEnchantedChestplate && hasEnchantedLeggings && hasEnchantedBoots;
     }
 
     private static boolean checkMinecart(Inventory inventory) {
@@ -956,6 +993,25 @@ public class InventoryChecker {
     );
 
     private static final Set<Item> MACE_NON_ALLOWED = Set.of(
+            Items.EXPERIENCE_BOTTLE,
+
+            Items.NETHERITE_PICKAXE,
+
+            Items.DIAMOND_SWORD,
+            Items.DIAMOND_AXE,
+            Items.DIAMOND_PICKAXE,
+            Items.DIAMOND_HELMET,
+            Items.DIAMOND_CHESTPLATE,
+            Items.DIAMOND_LEGGINGS,
+            Items.DIAMOND_BOOTS,
+
+            Items.END_CRYSTAL,
+            Items.OBSIDIAN,
+            Items.RESPAWN_ANCHOR,
+            Items.GLOWSTONE
+    );
+
+    private static final Set<Item> SPEAR_NON_ALLOWED = Set.of(
             Items.EXPERIENCE_BOTTLE,
 
             Items.NETHERITE_PICKAXE,

@@ -55,6 +55,13 @@
       "height": 10,
       "ascent": 10,
       "chars": ["\uF007"]
+    },
+    {
+      "type": "bitmap",
+      "file": "font/gamemodes/pvptiers/spear.png",
+      "height": 10,
+      "ascent": 10,
+      "chars": ["\uF008"]
     }
   ]
 }

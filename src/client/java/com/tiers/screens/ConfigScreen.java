@@ -124,7 +124,7 @@ public class ConfigScreen extends Screen {
     }
 
     private void drawIconShowcase(GuiGraphicsExtractor graphics) {
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 9; i++) {
             graphics.centeredText(font, Component.literal(String.valueOf((char) (0xF000 + i))).setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "gamemodes/classic-medium")))), 15, 32 + 14 * i, CommonColors.WHITE);
             graphics.centeredText(font, Component.literal(String.valueOf((char) (0xF000 + i))).setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "gamemodes/pvptiers-medium")))), 40, 32 + 14 * i, CommonColors.WHITE);
             graphics.centeredText(font, Component.literal(String.valueOf((char) (0xF000 + i))).setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "gamemodes/mctiers-medium")))), 65, 32 + 14 * i, CommonColors.WHITE);
